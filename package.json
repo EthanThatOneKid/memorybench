@@ -2,6 +2,9 @@
   "name": "memorybench",
   "version": "1.0.0",
   "type": "module",
+  "workspaces": [
+    "ui"
+  ],
   "scripts": {
     "start": "bun run src/index.ts",
     "test": "bun test",

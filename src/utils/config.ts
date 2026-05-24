@@ -6,6 +6,7 @@ export interface Config {
   openaiApiKey: string
   anthropicApiKey: string
   googleApiKey: string
+  wazooApiKey: string
 }
 
 export const config: Config = {
@@ -16,6 +17,7 @@ export const config: Config = {
   openaiApiKey: process.env.OPENAI_API_KEY || "",
   anthropicApiKey: process.env.ANTHROPIC_API_KEY || "",
   googleApiKey: process.env.GOOGLE_API_KEY || "",
+  wazooApiKey: process.env.WAZOO_API_KEY || "",
 }
 
 export function getProviderConfig(provider: string): { apiKey: string; baseUrl?: string } {
@@ -30,6 +32,8 @@ export function getProviderConfig(provider: string): { apiKey: string; baseUrl?:
       return { apiKey: config.openaiApiKey } // Filesystem uses OpenAI for memory extraction
     case "rag":
       return { apiKey: config.openaiApiKey } // RAG provider uses OpenAI for embeddings
+    case "wazoo":
+      return { apiKey: config.wazooApiKey }
     default:
       throw new Error(`Unknown provider: ${provider}`)
   }
